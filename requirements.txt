@@ -1,0 +1,25 @@
+# To load env 
+python-dotenv
+
+
+langchain #create the agent and download the libraries
+langchain-core #Use the core libraries of langchain
+langchain-community 
+
+
+## LLM PROVIDER
+langchain-groq
+langchain-text-splitters
+
+
+# VECTOR STORE
+faiss-cpu
+
+
+# To run our Experiments in Jupyter notebook
+jupyter
+ipykernel
+
+
+# For web app streamlit
+streamlit
