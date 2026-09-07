@@ -1,34 +1,41 @@
-"""Streamlit chat app fro the HR Policy Assistant
+"""Streamlit chat app for the HR Policy Assistant.
 
-RUN with : streamlit app.py
+Run with:  streamlit run app.py
 """
 
 import streamlit as st
 from hr_assistant.pipeline import ask, build_hr_assistant
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
+
 
 st.set_page_config(page_title="HR Policy Assistant", page_icon="🤖")
 st.title("🤖 HR Policy Assistant")
-st.caption("Ask me anything about the company HR policy document")
+st.caption("Ask me anything about the company HR policy document.")
 
-@st.cache_resource(show_spinner="Setting up the assistant (only happens once)... ")
+
+@st.cache_resource(show_spinner="Setting up the assistant (only happens once)...")
 def get_agent():
     return build_hr_assistant()
+
 
 agent = get_agent()
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-#   Show past conversation
+# Show the past conversation
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
 # Get a new question from the user
-question = st.chat_input("Ask a question about HR Policy...")  
+question = st.chat_input("Ask a question about HR policy...")
 
 if question:
-    st.session_state.messages.append({"role": "user", "content":question})
+    logger.info("===Streamlit run: new question recieved===")
+    st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
         st.markdown(question)
 

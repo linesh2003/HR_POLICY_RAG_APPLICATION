@@ -1,30 +1,37 @@
-""" Command-line demo of HR Policy Assistant.
+"""Command-line demo of the HR Policy Assistant.
 
-Run with: python main.py
+Run with:  python main.py
 """
 
 from hr_assistant.pipeline import ask, build_hr_assistant
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 def main():
-    print("Building the HR policy assistant")
+    logger.info("=== CLI run started ===")
+    print("Building the HR Policy Assistant...")
     agent = build_hr_assistant()
     print("Assistant Ready!\n")
 
     demo_questions = [
-        "How many annula paid leaves do I get?",
-        "What is the notice period during probation?",
-        "Can i work from home everyday?"
+        "How many paid annual leave days do I get?",
+        "What is the notic period during the probation?",
+        "Can i work from home everyday?",
+        "What is my name",
+        "what is capital of india"
     ]
 
     for question in demo_questions:
-        print("="*60)
+        print("=" * 60)
         print("QUESTION:", question)
-        print("-"*60)
+        print("=" * 60)
         answer = ask(agent, question)
-        print("ANSWER", answer)
-        print("="*60)
+        print("ANSWER:", answer)
+        print("=" * 60)
         print()
 
-if __name__== "__main__":
-    main()
+        logger.info("=== CLI run finished ===")
 
+if __name__ == "__main__":
+    main()

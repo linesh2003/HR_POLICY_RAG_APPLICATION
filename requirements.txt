@@ -1,25 +1,27 @@
-# To load env 
+langchain
+langchain-community
+langchain-core
+langchain-groq
+groq
 python-dotenv
 
-
-langchain #create the agent and download the libraries
-langchain-core #Use the core libraries of langchain
-langchain-community 
-
-
-## LLM PROVIDER
-langchain-groq
+pypdf
+pymupdf
 langchain-text-splitters
 
+# vector store
+langchain-qdrant
+qdrant-client
 
-# VECTOR STORE
-faiss-cpu
-
-
-# To run our Experiments in Jupyter notebook
-jupyter
+#notebook
 ipykernel
 
-
-# For web app streamlit
+#web app
 streamlit
+
+#llm gateways
+portkey-ai
+langchain-openai
+
+#evals
+openevals
