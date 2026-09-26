@@ -14,7 +14,7 @@ from hr_assistant.guadrails import REFUSAL_MESSAGE, check_input, check_output
 
 from hr_assistant.vector_store import (
     build_vector_store,
-    #save_vector_store,
+    save_vector_store,
     get_retriever,
     load_vector_store,
     vector_store_exists,
@@ -27,20 +27,21 @@ logger = get_logger(__name__)
 
 # DATA INGESTION
 def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
-    """Load + split + embed the document, reusing the qdrant cloud collection if we have one."""
+    """Load + split + embed the document, reusing the saved index if we have one."""
     if vector_store_exists():
         print("Found a vector store on the disk, load it")
         logger.info("Vector store already exists on disk, reusing it")
         return load_vector_store()
 
-    print("No Qdrant Cloud collection found, building one from scratch...")
-    logger.info("No Qdrant Cloud collection found, building one from scratch")
+    print("No Vector store found, building one from scratch...")
+    logger.info("No FAISS Vector store found, building one from scratch")
     documents = load_document(file_path)
     chunks = split_into_chunks(documents)
     print(f"Loaded '{file_path}' and split it into {len(chunks)} chunks.")
 
     vector_store = build_vector_store(chunks)
-    print("Vector store built and uploaded to Qdrant Cloud.")
+    save_vector_store(vector_store)
+    print("Vector store built and uploaded to FAISS DB.")
     return vector_store
 
 
